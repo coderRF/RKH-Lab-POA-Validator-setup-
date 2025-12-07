@@ -1,0 +1,14 @@
+# Dockerfile
+FROM ethereum/client-go:latest
+
+# Genesis block create
+
+COPY genesis.json /genesis.json
+
+# Geth initialization
+
+RUN geth init /genesis.json
+
+# POA consensus setup
+
+CMD ["geth", "--networkid", "2024", "--syncmode", "full", "--http", "--http.addr", "0.0.0.0", "--http.port", "8545", "--http.api", "web3,eth,net,personal", "--http.corsdomain", "*", "--ws", "--ws.addr", "0.0.0.0", "--ws.port", "8546", "--ws.api", "web3,eth,net,personal", "--ws.origins", "*", "--allow-insecure-unlock", "--unlock", "0xYOUR_ADDRESS", "--password", "/password.txt", "--mine", "--miner.etherbase", "0xYOUR_ADDRESS", "--miner.gasprice", "0", "--miner.gaslimit", "8000000"]

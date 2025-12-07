@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  rkh-chain:
+    build: .
+    container_name: rkh-chain-node
+    ports:
+      - "8545:8545" # HTTP RPC
+      - "8546:8546" # WebSocket
+      - "30303:30303" # P2P
+    volumes:
+      - ./data:/root/.ethereum
+      - ./genesis.json:/genesis.json
+      - ./password.txt:/password.txt
+    networks:
+      - rkh-network
+
+  explorer:
+    image: alethio/ethereum-lite-explorer:latest
+    container_name: rkh-explorer
+    ports:
+      - "3000:80"
+    environment:
+      - APP_NODE_URL=http://rkh-chain:8545
+      - APP_NODE_WS_URL=ws://rkh-chain:8546
+    networks:
+      - rkh-network
+    depends_on:
+      - rkh-chain
+
+  faucet:
+    image: ethereum/faucet
+    container_name: rkh-faucet
+    ports:
+      - "8080:80"
+    environment:
+      - FAUCET_AMOUNT=1
+      - FAUCET_PRIVATE_KEY=YOUR_PRIVATE_KEY
+      - FAUCET_NETWORK_RPC=http://rkh-chain:8545
+    networks:
+      - rkh-network
+    depends_on:
+      - rkh-chain
+
+networks:
+  rkh-network:
+    driver: bridge

@@ -1,0 +1,12 @@
+{
+  "chainId": "0x7E8",
+  "chainName": "RKH Chain Testnet",
+  "nativeCurrency": {
+    "name": "RKH Coin",
+    "symbol": "RKH",
+    "decimals": 18
+  },
+  "rpcUrls": ["http://localhost:8545"],
+  "blockExplorerUrls": ["http://localhost:3000"],
+  "iconUrls": ["https://your-domain.com/icon.png"]
+}

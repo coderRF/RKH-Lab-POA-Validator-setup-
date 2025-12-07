@@ -1,0 +1,19 @@
+# 1. Geth install
+# 2. Genesis block initialize 
+geth init genesis.json --datadir ./rkh-chain-data
+
+# 3. NODE RUN
+geth --datadir ./rkh-chain-data \
+     --networkid 2024 \
+     --port 30303 \
+     --http \
+     --http.port 8545 \
+     --http.addr 0.0.0.0 \
+     --http.corsdomain "*" \
+     --http.api web3,eth,net,personal,miner \
+     --allow-insecure-unlock \
+     --mine \
+     --miner.etherbase "0xYOUR_ADDRESS" \
+     --unlock "0xYOUR_ADDRESS" \
+     --password ./password.txt \
+     console

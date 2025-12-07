@@ -1,0 +1,7 @@
+# Geth install
+geth account new --datadir ./validator-data
+
+#  Node.js ---
+
+npm install -g ethereumjs-wallet
+node -e "const Wallet = require('ethereumjs-wallet'); const wallet = Wallet.default.generate(); console.log('Address:', wallet.getAddressString()); console.log('Private Key:', wallet.getPrivateKeyString());"
